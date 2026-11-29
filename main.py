@@ -66,7 +66,7 @@ model = nn.Sequential(
     nn.ReLU(),
     nn.MaxPool2d(2),
     nn.Flatten(),
-    nn.Linear(128 * 8 * 8, 10),
+    nn.Linear(8 * 8 * 128, 10),
 ).to(device)
 
 # 学習設定
