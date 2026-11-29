@@ -49,42 +49,31 @@ valid_loader = DataLoader(valid_dataset, batch_size=128, shuffle=False)
 
 # model
 model = nn.Sequential(
-    nn.Conv2d(3, 40, kernel_size=3, padding=1),
-    nn.BatchNorm2d(40),
-    nn.ReLU(),
-    DConv2d(40, 40),
-    nn.BatchNorm2d(40),
-    nn.ReLU(),
-    nn.Dropout2d(0.1),
-    nn.MaxPool2d(2),
-    WAttention(40, window_size=4),
-    DConv2d(40, 64),
+    nn.Conv2d(3, 64, kernel_size=3, padding=1),
     nn.BatchNorm2d(64),
     nn.ReLU(),
-    DConv2d(64, 64),
+    nn.Conv2d(64, 64, kernel_size=3, padding=1),
     nn.BatchNorm2d(64),
     nn.ReLU(),
-    nn.Dropout2d(0.1),
     nn.MaxPool2d(2),
-    DConv2d(64, 112),
-    nn.BatchNorm2d(112),
+    SAttention(64),
+    nn.Conv2d(64, 128, kernel_size=3, padding=1),
+    nn.BatchNorm2d(128),
     nn.ReLU(),
-    DConv2d(112, 112),
-    nn.BatchNorm2d(112),
+    SAttention(128),
+    nn.Conv2d(128, 128, kernel_size=3, padding=1),
+    nn.BatchNorm2d(128),
     nn.ReLU(),
-    nn.AdaptiveAvgPool2d(1),
+    nn.MaxPool2d(2),
     nn.Flatten(),
-    nn.Linear(112, 10),
+    nn.Linear(128 * 8 * 8, 10),
 ).to(device)
 
-
-
-
 # 学習設定
-train_epochs = 300
+train_epochs = 50
 criterion    = nn.CrossEntropyLoss()
 optimizers   = build_module_optimizer("muon", model)
-schedulers   = build_module_scheduler("wsd", optimizers, train_epochs)
+schedulers   = build_module_scheduler("none", optimizers, train_epochs)
 
 
 
